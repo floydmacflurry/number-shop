@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using CarShop;
 
@@ -385,6 +386,8 @@ public static partial class Program
         }
         finally
         {
+            // Закрываем SQLite-пул, чтобы Windows освободил тестовый файл перед удалением.
+            SqliteConnection.ClearAllPools();
             // Тестовая папка удаляется, основная база остаётся нетронутой.
             Directory.Delete(directory, recursive: true);
         }
