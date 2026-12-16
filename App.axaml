@@ -1,0 +1,85 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CarShop.App" RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <SolidColorBrush x:Key="AppBackground" Color="#171A21" />
+    <SolidColorBrush x:Key="AppSurface" Color="#1B2838" />
+    <SolidColorBrush x:Key="AppCard" Color="#243447" />
+    <SolidColorBrush x:Key="AppAccent" Color="#0073B7" />
+    <SolidColorBrush x:Key="AppAccentSoft" Color="#66C0F4" />
+    <SolidColorBrush x:Key="AppText" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AppMuted" Color="#B3BFCC" />
+    <SolidColorBrush x:Key="AppBorder" Color="#5A7086" />
+    <SolidColorBrush x:Key="AppSuccess" Color="#8FD8AE" />
+    <SolidColorBrush x:Key="AppDanger" Color="#FF9A9A" />
+  </Application.Resources>
+  <Application.Styles>
+    <Fluent2Theme />
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{StaticResource AppBackground}" />
+      <Setter Property="Foreground" Value="{StaticResource AppText}" />
+      <Setter Property="FontFamily" Value="Inter" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Background" Value="{StaticResource AppCard}" />
+      <Setter Property="Foreground" Value="{StaticResource AppText}" />
+      <Setter Property="Padding" Value="14,10" />
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="{StaticResource AppBorder}" />
+    </Style>
+    <Style Selector="Button:pointerover">
+      <Setter Property="Background" Value="#34506D" />
+      <Setter Property="BorderBrush" Value="#4C6C8A" />
+    </Style>
+    <Style Selector="Button:pressed">
+      <Setter Property="Background" Value="#152B40" />
+    </Style>
+    <Style Selector="Button:focus">
+      <Setter Property="BorderBrush" Value="{StaticResource AppAccentSoft}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Button:disabled">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{StaticResource AppAccent}" />
+      <Setter Property="BorderBrush" Value="{StaticResource AppAccent}" />
+    </Style>
+    <Style Selector="Button.primary:pointerover">
+      <Setter Property="Background" Value="#0066A6" />
+      <Setter Property="BorderBrush" Value="#0066A6" />
+    </Style>
+    <Style Selector="Button.quiet">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Foreground" Value="{StaticResource AppAccentSoft}" />
+    </Style>
+    <Style Selector="Button.brand-home">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Padding" Value="8,4" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Button.brand-home:pointerover">
+      <Setter Property="Background" Value="#1B2838" />
+      <Setter Property="BorderBrush" Value="#33485F" />
+    </Style>
+    <Style Selector="TextBox, ComboBox">
+      <Setter Property="Background" Value="#101923" />
+      <Setter Property="Foreground" Value="{StaticResource AppText}" />
+      <Setter Property="Padding" Value="12,9" />
+      <Setter Property="MinHeight" Value="44" />
+      <Setter Property="BorderBrush" Value="{StaticResource AppBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="TextBox:focus, ComboBox:focus">
+      <Setter Property="BorderBrush" Value="{StaticResource AppAccent}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{StaticResource AppMuted}" />
+    </Style>
+  </Application.Styles>
+</Application>

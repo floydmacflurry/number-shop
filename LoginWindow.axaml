@@ -1,0 +1,98 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CarShop.LoginWindow" Width="1080" Height="760" MinWidth="760" MinHeight="600"
+        Title="Вход | Номерной" WindowStartupLocation="CenterScreen" CanResize="True">
+  <Border Margin="18" CornerRadius="10" Background="#1B2838" ClipToBounds="True" BorderBrush="#33485F" BorderThickness="1">
+    <Grid ColumnDefinitions="0.92*,1.08*">
+      <Grid Grid.Column="0" ClipToBounds="True">
+        <Image x:Name="AuthHeroImage" Source="avares://CarShop/Assets/marketplace-hero.png" Stretch="UniformToFill" />
+        <Border Background="#D90D1723" />
+        <Border VerticalAlignment="Bottom" Height="300">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+              <GradientStop Color="#00101824" Offset="0" />
+              <GradientStop Color="#E6101824" Offset="1" />
+            </LinearGradientBrush>
+          </Border.Background>
+        </Border>
+        <StackPanel Margin="40" VerticalAlignment="Center" Spacing="24">
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <Border Background="#1A9FFF" CornerRadius="7" Width="48" Height="48">
+              <TextBlock Text="Н" FontSize="27" FontWeight="Bold" Foreground="#171A21" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Spacing="2">
+              <TextBlock Text="НОМЕРНОЙ" FontSize="20" FontWeight="Bold" LetterSpacing="1.5" />
+              <TextBlock Text="МАРКЕТПЛЕЙС НОМЕРОВ" FontSize="10" Foreground="#D2DFEA" LetterSpacing="0.8" />
+            </StackPanel>
+          </StackPanel>
+          <StackPanel Spacing="10" MaxWidth="390">
+            <TextBlock Text="Найдите номер с характером" FontSize="31" FontWeight="Bold" TextWrapping="Wrap" />
+            <TextBlock Text="Сравнивайте предложения продавцов, сохраняйте интересные номера и публикуйте собственные." FontSize="15" Foreground="#D1DCE7" TextWrapping="Wrap" LineHeight="23" />
+          </StackPanel>
+          <Border Background="#F1F3F4" CornerRadius="6" Padding="12,8" HorizontalAlignment="Left" BorderBrush="#C8D0D8" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <TextBlock Text="А777КХ" FontSize="27" FontWeight="Bold" Foreground="#17212C" />
+              <StackPanel VerticalAlignment="Center" Spacing="-2">
+                <TextBlock Text="77" FontSize="13" FontWeight="Bold" Foreground="#17212C" HorizontalAlignment="Center" />
+                <TextBlock Text="RUS" FontSize="8" Foreground="#17212C" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <TextBlock Text="ПОКУПАЙТЕ  ·  ПРОДАВАЙТЕ  ·  СОБИРАЙТЕ" FontSize="10" Foreground="#C2CFDB" Margin="28" VerticalAlignment="Bottom" />
+      </Grid>
+
+      <Border Grid.Column="1" Background="#1D2631">
+        <ScrollViewer Padding="48,38" VerticalScrollBarVisibility="Auto">
+          <Grid>
+            <Grid x:Name="LoginForm" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+              <TextBlock Text="С возвращением" FontSize="30" FontWeight="Bold" />
+              <TextBlock Grid.Row="1" Text="Войдите, чтобы продолжить" Foreground="#B3BFCC" Margin="0,8,0,26" TextWrapping="Wrap" />
+
+              <TextBlock Grid.Row="2" Text="Электронная почта *" FontSize="12" FontWeight="SemiBold" Foreground="#D5E0EA" Margin="0,0,0,7" />
+              <TextBox Grid.Row="3" x:Name="LoginEmail" PlaceholderText="name@example.com" Height="46" />
+
+              <TextBlock Grid.Row="4" Text="Пароль *" FontSize="12" FontWeight="SemiBold" Foreground="#D5E0EA" Margin="0,18,0,7" />
+              <TextBox Grid.Row="5" x:Name="LoginPassword" PlaceholderText="Введите пароль" PasswordChar="●" Height="46" KeyDown="LoginKeyDown" />
+
+              <StackPanel Grid.Row="6" Spacing="12" Margin="0,18,0,0">
+                <TextBlock x:Name="LoginError" Foreground="#FF9A9A" TextWrapping="Wrap" IsVisible="False" />
+                <Button x:Name="LoginSubmitButton" Content="Войти" Height="48" FontSize="16" Classes="primary" Click="LoginClick" />
+                <TextBlock x:Name="LoginStatus" Text="Проверяем данные…" Foreground="#B3BFCC" HorizontalAlignment="Center" IsVisible="False" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="4">
+                  <TextBlock Text="Впервые здесь?" Foreground="#B3BFCC" VerticalAlignment="Center" />
+                  <Button Content="Создать аккаунт" Classes="quiet" Padding="6,4" Click="ShowRegisterClick" />
+                </StackPanel>
+                <TextBlock Text="Один аккаунт для покупок, объявлений и избранного." FontSize="12" Foreground="#9AA9B9" TextWrapping="Wrap" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Grid>
+
+            <Grid x:Name="RegisterForm" IsVisible="False" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+              <TextBlock Text="Создать аккаунт" FontSize="30" FontWeight="Bold" />
+              <TextBlock Grid.Row="1" Text="Один профиль для покупок и продаж." Foreground="#B3BFCC" Margin="0,8,0,18" TextWrapping="Wrap" />
+
+              <TextBlock Grid.Row="2" Text="Имя пользователя *" FontSize="12" FontWeight="SemiBold" Foreground="#D5E0EA" Margin="0,0,0,6" />
+              <TextBox Grid.Row="3" x:Name="RegisterName" PlaceholderText="Как к вам обращаться" Height="44" />
+              <TextBlock Grid.Row="4" Text="Электронная почта *" FontSize="12" FontWeight="SemiBold" Foreground="#D5E0EA" Margin="0,14,0,6" />
+              <TextBox Grid.Row="5" x:Name="RegisterEmail" PlaceholderText="name@example.com" Height="44" />
+              <TextBlock Grid.Row="6" Text="Телефон *" FontSize="12" FontWeight="SemiBold" Foreground="#D5E0EA" Margin="0,14,0,6" />
+              <TextBox Grid.Row="7" x:Name="RegisterPhone" PlaceholderText="+7 900 000-00-00" Height="44" />
+              <TextBlock Grid.Row="8" Text="Пароль * и повтор пароля *" FontSize="12" FontWeight="SemiBold" Foreground="#D5E0EA" Margin="0,14,0,6" />
+              <StackPanel Grid.Row="9" Spacing="9">
+                <TextBox x:Name="RegisterPassword" PlaceholderText="Не менее 8 символов" PasswordChar="●" Height="44" />
+                <TextBox x:Name="RegisterRepeatPassword" PlaceholderText="Повторите пароль" PasswordChar="●" Height="44" KeyDown="RegisterKeyDown" />
+              </StackPanel>
+              <StackPanel Grid.Row="10" Spacing="9" Margin="0,15,0,0">
+                <TextBlock Text="Поля со звёздочкой обязательны." FontSize="11" Foreground="#B3BFCC" />
+                <TextBlock x:Name="RegisterError" Foreground="#FF9A9A" TextWrapping="Wrap" IsVisible="False" />
+                <Button x:Name="RegisterSubmitButton" Content="Зарегистрироваться" Height="48" FontSize="15" Classes="primary" Click="RegisterClick" />
+                <TextBlock x:Name="RegisterStatus" Text="Создаём аккаунт…" Foreground="#B3BFCC" HorizontalAlignment="Center" IsVisible="False" />
+                <Button Content="← Вернуться ко входу" Classes="quiet" HorizontalAlignment="Center" Click="ShowLoginClick" />
+              </StackPanel>
+            </Grid>
+          </Grid>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+  </Border>
+</Window>
